@@ -1,0 +1,282 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillLink | Student Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Dashboard video styling */
+        #dashboardVideo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        /* Light overlay for text visibility */
+        #dashboardVideo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Ensure content is above video */
+        .navbar, .dashboard-container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .dashboard-page .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 150px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            color: #4009be;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* Cards Grid for Dashboard */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h3 {
+            color: #4009be;
+            margin-bottom: 15px;
+        }
+        
+        .card p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .card-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #4009be, #0378b7);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .card-btn:hover {
+            background: linear-gradient(135deg, #17d627, #00a500);
+            transform: scale(1.05);
+        }
+        
+        /* Recent Activity Section */
+        .activity-section {
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+        }
+        
+        .activity-section h3 {
+            color: #4009be;
+            margin-bottom: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat-card {
+                width: 80%;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="dashboard-page">
+    <!-- DASHBOARD BACKGROUND VIDEO -->
+    <video autoplay muted loop id="dashboardVideo">
+        <source src="assets/video/dashboard-bg.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="student-dashboard.html" class="navbar-brand">SkillLink</a>
+        <div class="nav-menu">
+            <a href="student-dashboard.html" class="active">🏠 Dashboard</a>
+            <a href="company-browse.html">🏢 Browse Companies</a>
+            <a href="my-applications.html">📄 My Applications</a>
+            <a href="#" onclick="logout()">🚪 Logout</a>
+            <span id="studentName" style="color: #4009be; font-weight: bold; margin-left: 15px;"></span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <h1 class="page-title">Student Dashboard</h1>
+        
+        <!-- Welcome Message -->
+        <div style="text-align: center; margin-bottom: 30px;">
+            <p id="welcomeMessage" style="font-size: 1.2rem; color: white; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">
+                Welcome back! Ready to find your dream job?
+            </p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" id="appliedCount">0</div>
+                <div class="stat-label">Applications</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingCount">0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="companiesCount">12</div>
+                <div class="stat-label">Companies</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="jobsCount">45</div>
+                <div class="stat-label">Jobs Available</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="cards-grid">
+            <div class="card">
+                <h3>🏢 Browse Companies</h3>
+                <p>Explore software houses and IT companies with job opportunities. View company profiles, job openings, and requirements.</p>
+                <a href="company-browse.html" class="card-btn">View Companies →</a>
+            </div>
+
+            <div class="card">
+                <h3>🔍 Search Jobs</h3>
+                <p>Find positions matching your skills and qualifications. Filter by location, salary, and job type.</p>
+                <a href="company-browse.html" class="card-btn">Find Jobs →</a>
+            </div>
+
+            <div class="card">
+                <h3>📊 My Applications</h3>
+                <p>Track the status of your submitted job applications. See which companies have viewed your profile.</p>
+                <a href="my-applications.html" class="card-btn">View Status →</a>
+            </div>
+
+            <div class="card">
+                <h3>👤 My Profile</h3>
+                <p>Update your personal information, skills, education, and work experience. Make your profile stand out.</p>
+                <button class="card-btn" onclick="editProfile()">Edit Profile →</button>
+            </div>
+
+            <div class="card">
+                <h3>📝 Upload Resume</h3>
+                <p>Upload or update your resume for companies to view. Supported formats: PDF, DOC, DOCX (Max 5MB).</p>
+                <button class="card-btn" onclick="uploadResume()">Upload Resume →</button>
+            </div>
+
+            <div class="card">
+                <h3>🔔 Notifications</h3>
+                <p>Check messages and updates from companies. Get alerts for interviews, job offers, and application status.</p>
+                <button class="card-btn" onclick="showNotifications()">
+                    View Notifications (<span id="notificationCount">3</span>) →
+                </button>
+            </div>
+        </div>
+
+        <!-- Recent Activity Section -->
+        <div class="activity-section">
+            <h3>📅 Recent Activity</h3>
+            <div id="recentActivity">
+                <p style="color: #666; text-align: center; padding: 20px;">No recent activity. Start by browsing companies!</p>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div style="margin-top: 40px; text-align: center;">
+            <h3 style="color: white; margin-bottom: 20px;">🚀 Quick Actions</h3>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button class="card-btn" onclick="window.location.href='company-browse.html'" style="background: #17d627;">
+                    🏢 Browse All Companies
+                </button>
+                <button class="card-btn" onclick="uploadResume()" style="background: #ff9800;">
+                    📤 Upload New Resume
+                </button>
+                <button class="card-btn" onclick="editProfile()" style="background: #9c27b0;">
+                    ✏️ Update Profile
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/student.js"></script>
+    
+    <script>
+        // Video fallback if not available
+        window.addEventListener('load', function() {
+            const video = document.getElementById('dashboardVideo');
+            if (video) {
+                video.addEventListener('error', function() {
+                    console.log('Video failed to load, using gradient background');
+                    document.getElementById('dashboardVideo').style.display = 'none';
+                    document.body.style.background = 'linear-gradient(135deg, #1e3c72, #2a5298, #4009be)';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

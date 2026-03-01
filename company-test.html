@@ -1,0 +1,58 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Company Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .info { margin: 10px 0; padding: 10px; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1 id="companyName">Test</h1>
+    
+    <div class="info">
+        <strong>Location:</strong> <span id="companyLocations">Loading...</span>
+    </div>
+    
+    <script>
+        // ALL JS CODE DIRECTLY IN HTML
+        console.log("✅ All-in-one test");
+        
+        // Get ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const companyId = urlParams.get('id') || '1';
+        
+        console.log("Company ID:", companyId);
+        
+        // Simple data
+        const companies = {
+            "1": {
+                name: "Microsoft Pakistan",
+                industry: "Software & IT",
+                locations: "Karachi, Islamabad, Lahore",
+                size: "10,000+ employees",
+                founded: "1975",
+                hq: "Redmond, USA",
+                description: "Global technology company."
+            },
+            "2": {
+                name: "Systems Limited",
+                industry: "IT Services",
+                locations: "Lahore, Karachi",
+                size: "2,500+ employees",
+                founded: "1977",
+                hq: "Lahore, Pakistan",
+                description: "Pakistan's leading IT company."
+            }
+        };
+        
+        // Update page
+        const company = companies[companyId] || companies["1"];
+        
+        document.getElementById('companyName').textContent = company.name;
+        document.getElementById('companyLocations').textContent = company.locations;
+        
+        console.log("✅ Test completed");
+    </script>
+</body>
+</html>

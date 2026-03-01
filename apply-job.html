@@ -1,0 +1,281 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Job - SkillLink</title>
+    <style>
+        /* Basic CSS for apply page */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .logo a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .page-content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .page-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .job-card, .form-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        h1, h2, h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        h1 {
+            color: white;
+        }
+        
+        .job-info {
+            margin: 20px 0;
+        }
+        
+        .job-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .job-meta span {
+            background: #e9ecef;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <a href="student-dashboard.html">🔗 SkillLink</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="student-dashboard.html">🏠 Dashboard</a></li>
+                <li><a href="company-browse.html">🏢 Companies</a></li>
+                <li><a href="my-applications.html">📄 My Applications</a></li>
+                <li><a href="index.html" id="logout-btn">🚪 Logout</a></li>
+            </ul>
+        </div>
+
+        <div class="page-content">
+            <!-- Left: Job Details -->
+            <div class="job-card">
+                <h2 id="job-title">Loading job details...</h2>
+                <div class="job-meta">
+                    <span id="job-company">🏢 Loading...</span>
+                    <span id="job-location">📍 Loading...</span>
+                    <span id="job-salary">💰 Loading...</span>
+                </div>
+                
+                <div class="job-info">
+                    <h3>📋 Job Description</h3>
+                    <p id="job-description">Loading description...</p>
+                    
+                    <h3>✅ Requirements</h3>
+                    <ul id="job-requirements">
+                        <li>Loading requirements...</li>
+                    </ul>
+                    
+                    <h3>🛠️ Skills Required</h3>
+                    <div id="job-skills">
+                        <span>Loading skills...</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-secondary" onclick="window.history.back()">
+                    🔙 Back to Jobs
+                </button>
+            </div>
+
+            <!-- Right: Application Form -->
+            <div class="form-card">
+                <h2>📝 Application Form</h2>
+                <p>Fill out the form to apply for this position</p>
+                
+                <form id="applicationForm">
+                    <div class="form-group">
+                        <label>👤 Full Name</label>
+                        <input type="text" id="applicant-name" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>✉️ Email Address</label>
+                        <input type="email" id="applicant-email" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📄 Cover Letter *</label>
+                        <textarea id="cover-letter" placeholder="Write a compelling cover letter..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>🔗 Resume/CV Link *</label>
+                        <input type="url" id="resume-link" placeholder="https://drive.google.com/..." required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>💼 Portfolio Link (Optional)</label>
+                        <input type="url" id="portfolio-link" placeholder="https://github.com/...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>ℹ️ Additional Information</label>
+                        <textarea id="additional-info" placeholder="Any additional information..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="window.history.back()">
+                            ❌ Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            📨 Submit Application
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 SkillLink - Connecting Students with Opportunities</p>
+        </div>
+    </div>
+
+    <script src="js/applications.js"></script>
+</body>
+</html>

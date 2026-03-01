@@ -1,0 +1,309 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillLink | Browse Companies</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Company Browse Page Styles */
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            color: #4009be;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: #1e1e2f;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav-menu a:hover, .nav-menu a.active {
+            background: #4009be;
+            color: white;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-top: 26px;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            color: white;
+            font-weight: bold;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+        }
+        
+        .search-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 1200px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .search-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #4009be, #0378b7);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .search-btn:hover {
+            background: linear-gradient(135deg, #17d627, #00a500);
+            transform: scale(1.05);
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #4009be;
+            color: white;
+        }
+        
+        .companies-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .company-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .company-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .company-logo {
+            width: 100%;
+            height: 150px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #4009be;
+        }
+        
+        .company-info {
+            padding: 20px;
+        }
+        
+        .company-name {
+            color: #4009be;
+            margin: 0 0 10px 0;
+            font-size: 1.3rem;
+        }
+        
+        .company-industry {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .company-desc {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .view-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #4009be, #0378b7);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .view-btn:hover {
+            background: linear-gradient(135deg, #17d627, #00a500);
+        }
+        
+        .company-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+            color: #4009be;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .companies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="student-dashboard.html" class="navbar-brand">SkillLink</a>
+        <div class="nav-menu">
+            <a href="student-dashboard.html">🏠 Dashboard</a>
+            <a href="company-browse.html" class="active">🏢 Browse Companies</a>
+            <a href="my-applications.html">📄 My Applications</a>
+            <a href="#" onclick="logout()">🚪 Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="companies-container">
+        <h1 class="page-title">Browse Companies</h1>
+        
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search companies by name, industry, or location...">
+                <button class="search-btn" onclick="searchCompanies()">Search</button>
+            </div>
+            
+            <div class="filter-options">
+                <button class="filter-btn active" onclick="filterCompanies('all')">All Companies</button>
+                <button class="filter-btn" onclick="filterCompanies('software')">Software</button>
+                <button class="filter-btn" onclick="filterCompanies('it')">IT Services</button>
+                <button class="filter-btn" onclick="filterCompanies('fintech')">FinTech</button>
+                <button class="filter-btn" onclick="filterCompanies('ecommerce')">E-commerce</button>
+                <button class="filter-btn" onclick="filterCompanies('startup')">Startups</button>
+            </div>
+        </div>
+
+        <!-- Companies Grid -->
+        <div id="companiesList" class="companies-grid">
+            <!-- Companies will be loaded by JavaScript -->
+        </div>
+        
+        <!-- Loading Message -->
+        <div id="loadingMessage" style="text-align: center; color: white; padding: 40px;">
+            Loading companies...
+        </div>
+        
+        <!-- No Results Message -->
+        <div id="noResults" style="display: none; text-align: center; color: white; padding: 40px;">
+            No companies found. Try a different search.
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/companies.js"></script>
+    <script>
+        // Check if user is logged in
+        window.onload = function() {
+            const studentName = localStorage.getItem('studentName');
+            if (!studentName) {
+                alert('Please login first!');
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Load companies data
+            loadCompanies();
+        };
+        
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.clear();
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>
